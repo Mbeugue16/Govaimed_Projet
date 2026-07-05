@@ -28,6 +28,16 @@ import ServiceList from './services/ServiceList';
 import ServiceForm from './services/ServiceForm';
 import ServicesRdv from './services/ServicesRdv';
 
+// Nouveaux imports pour l'espace Assistant/Guichet
+import AssistantDashboard from './pages/Composants/AssistantDashboard';
+import AssistantHome from './pages/Composants/AssistantHome';
+import AssistantRendezVous from './pages/Composants/AssistantRendezVous';
+import AssistantPaiements from './pages/Composants/AssistantPaiements';
+import AssistantMedecins from './pages/Composants/AssistantMedecins';
+import AssistantProfil from './pages/Composants/AssistantProfil';
+import AssistantParametres from './pages/Composants/AssistantParametres';
+import AssistantNotifications from './pages/Composants/AssistantNotifications';
+
 
 function App() {
   return (
@@ -111,6 +121,24 @@ function App() {
             <Route path="notifications" element={<PatientNotifications />} />
             <Route path="profil" element={<PatientProfile />} />
             <Route path="parametres" element={<PatientParametres />} />
+          </Route>
+
+          {/* Pages Assistant / Guichet (protégé) */}
+          <Route
+            path="/assistant/dashboard"
+            element={
+              <PrivateRoute allowedRoles={['Assistant']}>
+                <AssistantDashboard />
+              </PrivateRoute>
+            }
+          >
+            <Route index element={<AssistantHome />} />
+            <Route path="rendezvous" element={<AssistantRendezVous />} />
+            <Route path="paiements" element={<AssistantPaiements />} />
+            <Route path="medecins" element={<AssistantMedecins />} />
+            <Route path="profil" element={<AssistantProfil />} />
+            <Route path="parametres" element={<AssistantParametres />} />
+            <Route path="notifications" element={<AssistantNotifications />} />
           </Route>
 
           {/* Services (Admin) */}

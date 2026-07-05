@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiMail, FiLock, FiLogIn, FiAlertCircle } from "react-icons/fi";
+import { FiMail, FiLock, FiLogIn, FiAlertCircle, FiShield } from "react-icons/fi";
 import { FaStethoscope, FaHospital, FaUserMd } from "react-icons/fa";
 import { postData, setAuthToken } from "../api/endpoint";
 import { persistUserSession } from "../utils/authSession";
@@ -36,7 +36,7 @@ const Login = () => {
         SuperAdmin: "/admin",
         Moderateur: "/moderateur",
         Pharmacien: "/pharmacien",
-        Assistant: "/service",
+        Assistant: "/assistant/dashboard",
         AideSoignant: "/service",
         Stagiaire: "/service",
         MediateurNumerique: "/service",
@@ -62,16 +62,23 @@ const Login = () => {
         transition={{ duration: 0.6 }}
       >
         <div className="auth-illustration-content">
+          <div className="auth-illustration-badge">
+            <FiShield size={18} /> Accès sécurisé
+          </div>
           <div className="auth-illustration-icons">
             <div className="auth-icon-circle"><FaStethoscope size={28} /></div>
             <div className="auth-icon-circle"><FaHospital size={28} /></div>
             <div className="auth-icon-circle"><FaUserMd size={28} /></div>
           </div>
-          <h2>Bienvenue sur GovAiMed</h2>
+          <h2>Bienvenue dans votre espace de soins</h2>
           <p>
-            Accédez à votre espace sécurisé pour gérer vos dossiers médicaux,
-            rendez-vous et prescriptions en toute confiance.
+            Gérez les dossiers, rendez-vous et suivis thérapeutiques avec une interface hospitalière moderne et fiable.
           </p>
+          <ul className="auth-highlights">
+            <li>Authentification sécurisée</li>
+            <li>Suivi clinical en temps réel</li>
+            <li>Accès adapté à chaque profil</li>
+          </ul>
         </div>
       </motion.div>
 

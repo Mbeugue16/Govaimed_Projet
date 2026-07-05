@@ -31,6 +31,10 @@
   animation: fadeIn 0.4s ease;
 }
 
+.patient-home .page-header {
+  margin-bottom: 24px;
+}
+
 .patient-welcome h1 {
   font-size: clamp(1.5rem, 3vw, 2rem);
   color: #114A70;
@@ -54,7 +58,7 @@
 /* Quick stats row */
 .patient-quick-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 16px;
   margin-bottom: 32px;
 }
@@ -136,10 +140,60 @@
   color: #114A70;
 }
 
+/* Actions rapides */
+.patient-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.patient-action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 22px;
+  border-radius: 18px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.patient-action-card:hover {
+  transform: translateY(-2px);
+}
+
+.patient-action-card strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+
+.patient-action-card span {
+  display: block;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.patient-action-card.primary {
+  background: linear-gradient(135deg, #114A70, #1f6d98);
+  color: white;
+}
+
+.patient-action-card.secondary {
+  background: #f7f9fc;
+  color: #114A70;
+  border: 1px solid #dbe7f1;
+}
+
+.patient-action-card svg {
+  font-size: 1.1rem;
+}
+
 /* Panels */
 .patient-panels {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -148,6 +202,7 @@
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
 }
 
 .patient-panel-wide {
@@ -199,9 +254,10 @@
 }
 
 .panel-empty {
-  color: #94a3b8;
-  font-size: 0.9rem;
+  color: #64748b;
+  font-size: 0.95rem;
   margin: 0;
+  line-height: 1.6;
 }
 
 .panel-link {
@@ -550,6 +606,10 @@
 
 @media (max-width: 640px) {
   .patient-main-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-quick-actions {
     grid-template-columns: 1fr;
   }
 

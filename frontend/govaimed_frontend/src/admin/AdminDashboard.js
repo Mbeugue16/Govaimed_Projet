@@ -50,7 +50,7 @@ const AdminDashboard = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Voulez-vous vraiment supprimer cet utilisateur ?")) return;
     try {
-      await api.deleteData(`/user/${id}`);
+      await api.deleteData(`/users/${id}`);
       setUsers(users.filter((u) => u._id !== id));
       alert("Utilisateur supprimé avec succès !");
     } catch (err) {
@@ -62,7 +62,7 @@ const AdminDashboard = () => {
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      const updated = await api.putData(`/user/${editingUser}`, formData);
+      const updated = await api.putData(`/users/${editingUser}`, formData);
       setUsers(users.map((u) => (u._id === editingUser ? updated.updatedUser : u)));
       setEditingUser(null);
       alert("Utilisateur mis à jour !");

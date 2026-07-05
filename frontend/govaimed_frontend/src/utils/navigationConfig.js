@@ -2,7 +2,9 @@ import {
   FiHome, FiFolder, FiCalendar, FiFileText,
   FiUsers, FiBell, FiUser, FiSettings, FiBarChart2,
   FiClipboard, FiPackage, FiShield, FiList, FiGrid,
+  FiDollarSign,
 } from 'react-icons/fi';
+import { FaUserMd } from 'react-icons/fa';
 
 export const publicNavLinks = [
   { id: 'home', label: 'Accueil', section: 'home' },
@@ -32,11 +34,11 @@ export const roleMainNav = {
     { label: 'Profil', path: '/medecin/profil', icon: FiUser },
   ],
   Assistant: [
-    { label: 'Accueil', path: '/services-rdv', icon: FiHome, end: true },
-    { label: 'Patients', path: '/services-rdv', icon: FiUsers },
-    { label: 'Rendez-vous', path: '/services-rdv', icon: FiCalendar },
-    { label: 'Services', path: '/services-rdv', icon: FiGrid },
-    { label: 'Notifications', path: '/services-rdv', icon: FiBell },
+    { label: 'Tableau de bord', path: '/assistant/dashboard', icon: FiHome, end: true },
+    { label: 'Rendez-vous', path: '/assistant/dashboard/rendezvous', icon: FiCalendar },
+    { label: 'Paiements', path: '/assistant/dashboard/paiements', icon: FiDollarSign },
+    { label: 'Médecins', path: '/assistant/dashboard/medecins', icon: FaUserMd },
+    { label: 'Notifications', path: '/assistant/dashboard/notifications', icon: FiBell },
   ],
   AideSoignant: [
     { label: 'Accueil', path: '/services-rdv', icon: FiHome, end: true },
@@ -101,7 +103,7 @@ export const getProfileMenuItems = (role) => {
     },
     Admin: { profil: '/admin', parametres: '/admin', notifications: '/admin' },
     SuperAdmin: { profil: '/admin', parametres: '/admin', notifications: '/admin' },
-    Assistant: { profil: '/services-rdv', parametres: '/services-rdv', notifications: '/services-rdv' },
+    Assistant: { profil: '/assistant/dashboard/profil', parametres: '/assistant/dashboard/parametres', notifications: '/assistant/dashboard/notifications' },
     AideSoignant: { profil: '/services-rdv', parametres: '/services-rdv', notifications: '/services-rdv' },
     Stagiaire: { profil: '/services-rdv', parametres: '/services-rdv', notifications: '/services-rdv' },
     MediateurNumerique: { profil: '/services-rdv', parametres: '/services-rdv', notifications: '/services-rdv' },

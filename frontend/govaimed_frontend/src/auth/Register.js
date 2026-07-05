@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { FiUserPlus, FiAlertCircle } from "react-icons/fi";
+import { FiUserPlus, FiAlertCircle, FiShield } from "react-icons/fi";
 import { FaHeartbeat, FaShieldAlt, FaUsers } from "react-icons/fa";
-import { postData } from "../api/endpoint";
+import { axiosInstance, postData } from "../api/endpoint";
 import "../Styles/Auth.css";
 
 const initialFormData = {
@@ -44,6 +44,8 @@ const Register = () => {
   const [formData, setFormData] = useState(initialFormData);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [services, setServices] = useState([]);
+  const [servicesLoading, setServicesLoading] = useState(false);
   const navigate = useNavigate();
 
   // gestion des champs simples et des champs imbriqués (ex: medecinDetails.specialite)
@@ -67,6 +69,49 @@ const Register = () => {
       }));
     }
   };
+
+  useEffect(() => {
+    if (formData.role !== "Assistant") {
+      setServices([]);
+      return;
+    }
+
+    const loadServices = async () => {
+      setServicesLoading(true);
+
+      try {
+        const response = await axiosInstance.get("/services");
+        const availableServices = Array.isArray(response?.data) ? response.data : [];
+        setServices(availableServices);
+
+        if (availableServices.length > 0) {
+          setFormData((prev) => {
+            const currentServiceId = prev.assistantDetails.serviceId;
+            const hasCurrentService = availableServices.some((service) => service._id === currentServiceId);
+
+            if (hasCurrentService) {
+              return prev;
+            }
+
+            return {
+              ...prev,
+              assistantDetails: {
+                ...prev.assistantDetails,
+                serviceId: availableServices[0]._id,
+              },
+            };
+          });
+        }
+      } catch (error) {
+        console.error("Erreur lors du chargement des services:", error);
+        setServices([]);
+      } finally {
+        setServicesLoading(false);
+      }
+    };
+
+    loadServices();
+  }, [formData.role]);
 
   const splitList = (text) =>
     text.split(",").map((item) => item.trim()).filter(Boolean);
@@ -159,6 +204,9 @@ const Register = () => {
         transition={{ duration: 0.6 }}
       >
         <div className="auth-illustration-content">
+          <div className="auth-illustration-badge">
+            <FiShield size={18} /> Inscription sécurisée
+          </div>
           <div className="auth-illustration-icons">
             <div className="auth-icon-circle"><FaHeartbeat size={28} /></div>
             <div className="auth-icon-circle"><FaShieldAlt size={28} /></div>
@@ -166,9 +214,13 @@ const Register = () => {
           </div>
           <h2>Rejoignez GovAiMed</h2>
           <p>
-            Créez votre compte et accédez à une plateforme sanitaire
-            moderne conçue pour patients, professionnels et administrateurs.
+            Créez votre compte et accédez à une plateforme de gestion hospitalière moderne, responsive et adaptée à chaque rôle.
           </p>
+          <ul className="auth-highlights">
+            <li>Profil personnalisé</li>
+            <li>Accès sécurisé</li>
+            <li>Interface dédiée à votre métier</li>
+          </ul>
         </div>
       </motion.div>
 
@@ -331,10 +383,41 @@ const Register = () => {
             <div className="auth-role-section">
               <p className="auth-role-title">Informations assistant</p>
               <div className="auth-field">
-                <input name="assistantDetails.poste" placeholder="Poste" value={formData.assistantDetails.poste} onChange={handleChange} required disabled={loading} className={fieldClass} />
+                <input
+                  name="assistantDetails.poste"
+                  placeholder="Poste (optionnel)"
+                  value={formData.assistantDetails.poste}
+                  onChange={handleChange}
+                  disabled={loading}
+                  className={fieldClass}
+                />
               </div>
               <div className="auth-field">
-                <input name="assistantDetails.serviceId" placeholder="Service ID (ObjectId de Service)" value={formData.assistantDetails.serviceId} onChange={handleChange} required disabled={loading} className={fieldClass} />
+                <label htmlFor="assistantService">Service associé</label>
+                {servicesLoading ? (
+                  <p className="auth-role-title">Chargement des services...</p>
+                ) : (
+                  <>
+                    <select
+                      id="assistantService"
+                      name="assistantDetails.serviceId"
+                      value={formData.assistantDetails.serviceId}
+                      onChange={handleChange}
+                      disabled={loading}
+                      className="auth-select"
+                    >
+                      <option value="">Aucun service sélectionné (optionnel)</option>
+                      {services.map((service) => (
+                        <option key={service._id} value={service._id}>
+                          {service.nom}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="auth-role-title" style={{ marginTop: "8px", fontSize: "0.9rem" }}>
+                      Le poste et le service sont facultatifs. Vous pouvez continuer sans les renseigner.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           )}
