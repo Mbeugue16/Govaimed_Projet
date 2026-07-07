@@ -1,0 +1,152 @@
+/* ================= PAGE ================= */
+
+.rendezvous-hopital {
+  padding: 50px;
+  background: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* ================= TITRE ================= */
+
+.rendezvous-hopital h2 {
+  text-align: center;
+  font-size: 30px;
+  color: #1976d2;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.rendezvous-hopital p {
+  text-align: center;
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 35px;
+}
+
+/* ================= BARRE DE RECHERCHE ================= */
+
+.search-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.search-bar {
+  width: 60%;
+  padding: 14px 18px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.search-bar:focus {
+  border-color: #1976d2;
+  box-shadow: 0 0 8px rgba(25,118,210,0.2);
+}
+
+/* ================= TABLEAU ================= */
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.rendezvous-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rendezvous-table thead {
+  background: #1976d2;
+  color: white;
+}
+
+.rendezvous-table th,
+.rendezvous-table td {
+  padding: 16px;
+  text-align: center;
+}
+
+.rendezvous-table tbody tr:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.rendezvous-table tbody tr:hover {
+  background: #eef5ff;
+}
+
+/* ================= BOUTONS ================= */
+
+.btn-view {
+  background: #1976d2;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-view:hover {
+  background: #125ea8;
+}
+
+.btn-edit {
+  background: #f9a825;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.btn-edit:hover {
+  background: #d89000;
+}
+
+.btn-delete {
+  background: #d32f2f;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.btn-delete:hover {
+  background: #b71c1c;
+}
+
+/* ================= AUCUN RENDEZ-VOUS ================= */
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+  font-size: 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+  .search-bar {
+    width: 90%;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+}

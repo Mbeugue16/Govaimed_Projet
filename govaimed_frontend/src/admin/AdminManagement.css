@@ -1,0 +1,127 @@
+/* ===================================
+   PAGE GESTION DES ADMINISTRATEURS
+=================================== */
+
+.admin-management {
+  padding: 30px;
+  padding-top: 70px;
+  background-color: #f5f7fb;
+  min-height: 100vh;
+}
+
+.admin-management h1 {
+  text-align: center;
+  color: #1f3c88;
+  margin-bottom: 10px;
+}
+
+.admin-management p {
+  text-align: center;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* ===================================
+   RECHERCHE
+=================================== */
+
+.admin-search-input {
+  width: 100%;
+  max-width: 450px;
+  display: block;
+  margin: 0 auto 25px;
+  padding: 12px 15px;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+}
+
+.admin-search-input:focus {
+  border-color: #1f3c88;
+  box-shadow: 0 0 6px rgba(31, 60, 136, 0.25);
+}
+
+/* ===================================
+   TABLEAU
+=================================== */
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.admin-table thead tr {
+  background-color: #1f3c88;
+}
+
+.admin-table th {
+  color: white;
+  padding: 15px;
+  text-align: center;
+}
+
+.admin-table td {
+  padding: 15px;
+  text-align: center;
+  border-bottom: 1px solid #ececec;
+}
+
+.admin-table tbody tr:hover {
+  background-color: #f5f8ff;
+}
+
+/* ===================================
+   BOUTON VOIR
+=================================== */
+
+.admin-management .admin-table button.admin-btn-view{
+    background:#1f3c88 !important;
+    color:#ffffff !important;
+    border:none !important;
+    padding:8px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.admin-management .admin-table button.admin-btn-view:hover{
+    background:#16306d !important;
+}
+
+/* ===================================
+   TOTAL
+=================================== */
+
+.admin-total {
+  margin-top: 20px;
+  text-align: right;
+  font-weight: bold;
+  color: #444;
+}
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width:768px){
+
+  .admin-management{
+    padding:15px;
+    padding-top:70px;
+  }
+
+  .admin-search-input{
+    width:95%;
+  }
+
+  .admin-table{
+    display:block;
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+
+}
