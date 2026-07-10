@@ -29,7 +29,20 @@
   position: relative;
   z-index: 1;
   text-align: center;
-  max-width: 400px;
+  max-width: 420px;
+}
+
+.auth-illustration-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
 }
 
 .auth-illustration-icons {
@@ -258,6 +271,29 @@
   font-weight: 600;
 }
 
+.auth-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+
+.auth-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+.auth-highlights li::before {
+  content: '•';
+  color: #F7D94C;
+  font-size: 1.2rem;
+}
+
 @media (max-width: 768px) {
   .auth-page {
     grid-template-columns: 1fr;
@@ -265,7 +301,7 @@
 
   .auth-illustration {
     padding: 32px 24px;
-    min-height: auto;
+    min-height: initial;
   }
 
   .auth-illustration h2 {

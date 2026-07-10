@@ -62,7 +62,7 @@ export const getRoleHomePath = (role) => {
     Admin: '/admin',
     SuperAdmin: '/admin',
     Pharmacien: '/',
-    Assistant: '/services-rdv',
+    Assistant: '/assistant/dashboard',
     AideSoignant: '/services-rdv',
     Stagiaire: '/services-rdv',
     MediateurNumerique: '/services-rdv',

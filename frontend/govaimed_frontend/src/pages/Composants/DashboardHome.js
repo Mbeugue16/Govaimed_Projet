@@ -3,20 +3,25 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
   FiFolder, FiCalendar, FiUsers, FiFileText,
-  FiBell, FiClock, FiActivity,
+  FiBell, FiClock, FiActivity, FiShield,
+  FiArrowRight,
 } from "react-icons/fi";
 import { FaUserMd } from "react-icons/fa";
 import { getData } from "../../api/endpoint";
 import { useAuth } from "../../context/AuthContext";
-import { getGreeting, formatDateFr, getFirstName } from "../../utils/userDisplay";
 import { SkeletonList } from "../../components/ui/Skeleton";
 import PageTransition from "../../components/ui/PageTransition";
+import PageHeader from "../../components/ui/PageHeader";
+import StatCard from "../../components/ui/StatCard";
+import DashboardCard from "../../components/ui/DashboardCard";
+import DashboardPanel from "../../components/ui/DashboardPanel";
+import EmptyState from "../../components/ui/EmptyState";
 
 const mainCards = [
-  { to: "mes-dossiers", icon: FiFolder, emoji: "📁", label: "Mes dossiers", desc: "Consultez vos dossiers médicaux" },
-  { to: "nouveau-rdv", icon: FiCalendar, emoji: "📅", label: "Mes rendez-vous", desc: "Planifier une consultation" },
-  { to: "mes-medecins", icon: FiUsers, emoji: "👨‍⚕️", label: "Mes médecins", desc: "Vos praticiens de confiance" },
-  { to: "prescriptions", icon: FiFileText, emoji: "💊", label: "Mes prescriptions", desc: "Ordonnances et traitements" },
+  { to: "mes-dossiers", icon: FiFolder, emoji: "🗂️", label: "Mon dossier", desc: "Accéder à vos informations de santé" },
+  { to: "nouveau-rdv", icon: FiCalendar, emoji: "🗓️", label: "Prendre rendez-vous", desc: "Planifier rapidement une consultation" },
+  { to: "mes-medecins", icon: FiUsers, emoji: "👨‍⚕️", label: "Mon médecin", desc: "Voir votre équipe de soins" },
+  { to: "prescriptions", icon: FiFileText, emoji: "💊", label: "Mes ordonnances", desc: "Consulter vos traitements" },
 ];
 
 const DashboardHome = () => {
@@ -51,33 +56,24 @@ const DashboardHome = () => {
 
   return (
     <PageTransition className="patient-home">
-      <header className="patient-welcome">
-        <div>
-          <h1>{getGreeting(user)}</h1>
-          <p className="patient-date">{formatDateFr()}</p>
-          <p className="patient-summary">
-            Bienvenue, {getFirstName(user)} ! Voici un résumé de votre espace santé.
-          </p>
-        </div>
-      </header>
+      <PageHeader
+        user={user}
+        subtitle="Tout ce dont vous avez besoin en un seul endroit, avec des actions simples et rapides."
+        actions={
+          <Link to="nouveau-rdv" className="btn btn-primary">
+            <FiCalendar /> Prendre un rendez-vous
+          </Link>
+        }
+      />
 
       <div className="patient-quick-stats">
         {loading ? (
           <SkeletonList count={3} />
         ) : (
           <>
-            <div className="quick-stat">
-              <span className="quick-stat-value">{dossiers.length}</span>
-              <span className="quick-stat-label">Dossier{dossiers.length !== 1 ? 's' : ''}</span>
-            </div>
-            <div className="quick-stat">
-              <span className="quick-stat-value">{medecinsUniques.length}</span>
-              <span className="quick-stat-label">Médecin{medecinsUniques.length !== 1 ? 's' : ''}</span>
-            </div>
-            <div className="quick-stat">
-              <span className="quick-stat-value">{dernierMedecin ? '✓' : '—'}</span>
-              <span className="quick-stat-label">Dernière consultation</span>
-            </div>
+            <StatCard icon={FiFolder} value={dossiers.length} label="Dossier(s) disponible(s)" />
+            <StatCard icon={FiUsers} value={medecinsUniques.length} label="Médecin(s) référencé(s)" />
+            <StatCard icon={FiShield} value={dernierMedecin ? '✓' : '—'} label="Dernière consultation" />
           </>
         )}
       </div>
@@ -90,25 +86,34 @@ const DashboardHome = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.08 }}
           >
-            <Link to={card.to} className="patient-card">
-              <span className="patient-card-emoji" aria-hidden="true">{card.emoji}</span>
-              <div>
-                <strong>{card.label}</strong>
-                <span>{card.desc}</span>
-              </div>
-              <card.icon className="patient-card-icon" aria-hidden="true" />
-            </Link>
+            <DashboardCard to={card.to} icon={card.icon} emoji={card.emoji} label={card.label} desc={card.desc} />
           </motion.div>
         ))}
       </nav>
 
+      <div className="patient-quick-actions">
+        <Link to="mes-dossiers" className="patient-action-card primary">
+          <div>
+            <strong>Voir mon dossier</strong>
+            <span>Informations médicales et suivi</span>
+          </div>
+          <FiArrowRight />
+        </Link>
+        <Link to="nouveau-rdv" className="patient-action-card secondary">
+          <div>
+            <strong>Prendre rendez-vous</strong>
+            <span>En quelques secondes</span>
+          </div>
+          <FiArrowRight />
+        </Link>
+      </div>
+
       <div className="patient-panels">
-        <section className="patient-panel">
-          <h2><FiActivity aria-hidden="true" /> Activité récente</h2>
+        <DashboardPanel title="À retenir" icon={FiActivity}>
           {loading ? (
             <SkeletonList count={2} />
           ) : dossiers.length === 0 ? (
-            <p className="panel-empty">Aucune activité récente. Prenez rendez-vous pour commencer.</p>
+            <EmptyState title="Aucune information à afficher" message="Prenez rendez-vous pour commencer à suivre votre parcours de soins." />
           ) : (
             <ul className="panel-list">
               {dossiers.slice(0, 3).map((d) => (
@@ -122,27 +127,24 @@ const DashboardHome = () => {
               ))}
             </ul>
           )}
-        </section>
+        </DashboardPanel>
 
-        <section className="patient-panel">
-          <h2><FiBell aria-hidden="true" /> Notifications</h2>
+        <DashboardPanel title="Vos prochaines étapes" icon={FiBell}>
           <p className="panel-empty">
-            Aucune notification pour le moment.
-            <Link to="notifications" className="panel-link"> Voir tout</Link>
+            Aucun rappel à afficher pour le moment.
+            <Link to="notifications" className="panel-link"> Voir les notifications</Link>
           </p>
-        </section>
+        </DashboardPanel>
 
-        <section className="patient-panel patient-panel-wide">
-          <h2><FiClock aria-hidden="true" /> Prochains rendez-vous</h2>
+        <DashboardPanel title="Prochain rendez-vous" icon={FiClock} className="patient-panel-wide">
           <p className="panel-empty">
             Aucun rendez-vous planifié.
-            <Link to="nouveau-rdv" className="panel-link"> Prendre rendez-vous</Link>
+            <Link to="nouveau-rdv" className="panel-link"> Réserver maintenant</Link>
           </p>
-        </section>
+        </DashboardPanel>
 
         {dernierMedecin && (
-          <section className="patient-panel">
-            <h2><FaUserMd aria-hidden="true" /> Dernier médecin consulté</h2>
+          <DashboardPanel title="Dernier médecin consulté" icon={FaUserMd}>
             <div className="doctor-chip">
               <div className="doctor-avatar">{dernierMedecin.charAt(0)}</div>
               <div>
@@ -150,7 +152,7 @@ const DashboardHome = () => {
                 <span>{dernierDossier?.medecin?.email || ''}</span>
               </div>
             </div>
-          </section>
+          </DashboardPanel>
         )}
       </div>
     </PageTransition>
