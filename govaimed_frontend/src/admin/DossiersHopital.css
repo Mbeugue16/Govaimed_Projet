@@ -1,0 +1,158 @@
+.dossiers-hopital{
+    padding:40px;
+    background:#f4f6f9;
+    min-height:100vh;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h2{
+    color:#1976d2;
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#666;
+    font-size:17px;
+    margin-bottom:25px;
+}
+
+.search-bar{
+    width:55%;
+    padding:14px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    outline:none;
+    font-size:16px;
+}
+
+.search-bar:focus{
+    border-color:#1976d2;
+    box-shadow:0 0 8px rgba(25,118,210,.2);
+}
+
+/* ================= CARTES ================= */
+
+.cards-container{
+    display:flex;
+    flex-direction:column;
+    gap:25px;
+}
+
+.dossier-card{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    overflow:hidden;
+}
+
+/* ================= HEADER CARTE ================= */
+
+.card-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 25px;
+    background:#1976d2;
+    color:white;
+}
+
+.card-header h3{
+    margin:0;
+}
+
+.status{
+    padding:8px 15px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:bold;
+}
+
+.ouvert{
+    background:#43a047;
+}
+
+.ferme{
+    background:#d32f2f;
+}
+
+/* ================= CONTENU ================= */
+
+.card-body{
+    padding:25px;
+}
+
+.card-body p{
+    margin:12px 0;
+    font-size:16px;
+    color:#444;
+}
+
+/* ================= FOOTER ================= */
+
+.card-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:15px;
+    padding:20px;
+    background:#fafafa;
+}
+
+.btn-view{
+    background:#1976d2;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.btn-view:hover{
+    background:#125ea8;
+}
+
+.btn-print{
+    background:#43a047;
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.btn-print:hover{
+    background:#2e7d32;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.search-bar{
+    width:95%;
+}
+
+.card-header{
+    flex-direction:column;
+    gap:10px;
+    text-align:center;
+}
+
+.card-footer{
+    flex-direction:column;
+}
+
+.btn-view,
+.btn-print{
+    width:100%;
+}
+
+}

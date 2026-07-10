@@ -1,0 +1,53 @@
+.superadmin-dossiers{
+    padding:40px;
+}
+
+.superadmin-dossiers h1{
+    text-align:center;
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.superadmin-dossiers p{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.search-input{
+    width:350px;
+    display:block;
+    margin:0 auto 30px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+.superadmin-dossiers table{
+    width:100%;
+    border-collapse:collapse;
+    background:#fff;
+}
+
+.superadmin-dossiers th{
+    background:#4CAF50;
+    color:white;
+    padding:12px;
+}
+
+.superadmin-dossiers td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+}
+
+.superadmin-dossiers tr:hover{
+    background:#f7f7f7;
+}
+
+.btn-view{
+    background:#4CAF50;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:6px;
+    cursor:pointer;
+}
