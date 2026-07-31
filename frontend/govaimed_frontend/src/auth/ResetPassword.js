@@ -1,7 +1,11 @@
+// src/pages/ResetPassword.js
 import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "../Styles/ResetPassword.css";
+
+const API_BASE_URL =
+  process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api";
 
 export default function ResetPassword() {
   const { token } = useParams();
@@ -19,35 +23,55 @@ export default function ResetPassword() {
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
     setMessage("");
 
+    if (!form.email || !form.otp || !form.password || !form.confirmPassword) {
+      setError("Veuillez remplir tous les champs.");
+      return;
+    }
+
     if (form.password !== form.confirmPassword) {
-      return setError("Les mots de passe ne correspondent pas.");
+      setError("Les mots de passe ne correspondent pas.");
+      return;
+    }
+
+    if (form.password.length < 6) {
+      setError("Le mot de passe doit contenir au moins 6 caractères.");
+      return;
     }
 
     try {
       setLoading(true);
 
-      await axios.post(
-        `http://localhost:5000/auth/reset-password/${token}`,
-        {
-          email: form.email,
-          password: form.password,
-          otp: form.otp,
-        }
-      );
+      await axios.post(`${API_BASE_URL}/auth/reset-password/${token}`, {
+        email: form.email,
+        password: form.password,
+        otp: form.otp,
+      });
 
       setMessage("Mot de passe mis à jour avec succès.");
-      setTimeout(() => navigate("/login"), 2000);
 
+      setTimeout(() => {
+        navigate("/login");
+      }, 2000);
     } catch (err) {
-      setError("Informations invalides ou expirées.");
+      console.error(err);
+
+      const serverMessage =
+        err.response?.data?.message || "Informations invalides ou expirées.";
+
+      setError(serverMessage);
     } finally {
       setLoading(false);
     }
@@ -56,16 +80,14 @@ export default function ResetPassword() {
   return (
     <div className="form-page">
       <div className="form-container">
-
         <div className="form-header">
           <h1>Réinitialisation du mot de passe</h1>
           <p>Veuillez confirmer votre identité pour continuer.</p>
         </div>
 
         <form className="medical-form" onSubmit={handleSubmit}>
-
           <div className="form-group">
-            <label>Email d'inscription</label>
+            <label>Email d&apos;inscription</label>
             <input
               type="email"
               name="email"
@@ -108,15 +130,17 @@ export default function ResetPassword() {
             />
           </div>
 
-          <button type="submit" disabled={loading} className="submit-btn">
+          <button
+            type="submit"
+            disabled={loading}
+            className="submit-btn"
+          >
             {loading ? "Vérification en cours..." : "Valider la réinitialisation"}
           </button>
-
         </form>
 
         {message && <div className="alert success">{message}</div>}
         {error && <div className="alert error">{error}</div>}
-
       </div>
     </div>
   );

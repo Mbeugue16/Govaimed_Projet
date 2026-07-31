@@ -1,10 +1,11 @@
 // src/api/endpoint.js
 import axios from "axios";
 
-//  BASE URL
-const BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api";
+// BASE URL – utilise l'env var en prod, fallback localhost en dev
+const BASE_URL =
+  process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api";
 
-//  TOKEN MANAGEMENT 
+// TOKEN MANAGEMENT
 const TOKEN_KEY = "token";
 
 export const getAuthToken = () => localStorage.getItem(TOKEN_KEY);
@@ -13,30 +14,33 @@ export const removeAuthToken = () => localStorage.removeItem(TOKEN_KEY);
 
 // AXIOS INSTANCE
 export const axiosInstance = axios.create({
-  baseURL: BASE_URL, 
+  baseURL: BASE_URL,
   headers: {
-    "Content-Type": "application/json"
-  }
+    "Content-Type": "application/json",
+  },
 });
 
 // Ajouter le token automatiquement à chaque requête
-axiosInstance.interceptors.request.use((config) => {
-  const token = getAuthToken();
-  if (token) config.headers.Authorization = `Bearer ${token}`;
-  return config;
-}, (error) => Promise.reject(error));
+axiosInstance.interceptors.request.use(
+  (config) => {
+    const token = getAuthToken();
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
-// DECODE JWT 
+// DECODE JWT
 export const decodeToken = (token) => {
   if (!token) return null;
   try {
-    const base64Url = token.split('.')[1];
-    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    const base64Url = token.split(".")[1];
+    const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
     const jsonPayload = decodeURIComponent(
       atob(base64)
-        .split('')
-        .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-        .join('')
+        .split("")
+        .map((c) => "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2))
+        .join("")
     );
     return JSON.parse(jsonPayload);
   } catch {
@@ -62,18 +66,18 @@ export const handleApiError = (error) => {
     return new Error("Session expirée. Redirection vers login...");
   }
 
-  if (status === 403) return new Error(data.message || "🔒 Accès refusé");
+  if (status === 403) return new Error(data?.message || "🔒 Accès refusé");
   if (status === 404) return new Error("📁 Endpoint non trouvé");
 
   // MongoDB doublon
-  if (data?.errorName === 'MongoServerError' && data.code === 11000) {
+  if (data?.errorName === "MongoServerError" && data.code === 11000) {
     return new Error("⚠️ Données en doublon");
   }
 
   // Validation errors
   if (data?.validationErrors) {
     const errors = Object.values(data.validationErrors)
-      .map(err => err.message)
+      .map((err) => err.message)
       .join("; ");
     return new Error(`Validation: ${errors}`);
   }
@@ -81,7 +85,7 @@ export const handleApiError = (error) => {
   return new Error(data?.message || `Erreur ${status}`);
 };
 
-//  API METHODS
+// API METHODS
 export const getData = async (endpoint, params = {}) => {
   try {
     const res = await axiosInstance.get(endpoint, { params });
