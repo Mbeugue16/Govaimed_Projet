@@ -4,8 +4,12 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const routes = require('./Routes/routes');
 
-dotenv.config();
-require('./config/db');
+require('dotenv').config();
+const connectDB = require('./config/db');
+
+connectDB();
+
+
 
 //app
 const app = express();
