@@ -2,7 +2,8 @@
 import axios from "axios";
 
 //  BASE URL
-const BASE_URL = "https://govaimed-projet-3.onrender.com/api";
+const BASE_URL = process.env.REACT_APP_API_BASE_URL || "http://localhost:5000/api";
+
 //  TOKEN MANAGEMENT 
 const TOKEN_KEY = "token";
 
