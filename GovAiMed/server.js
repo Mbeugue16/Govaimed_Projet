@@ -5,7 +5,7 @@ const express = require('express');
 const cors = require('cors');
 const mongoose = require('mongoose');
 
-const connectDB = require('./config/db');
+const connectDB = require('./Config/db');
 const routes = require('./Routes/routes');
 
 // Connexion à la base de données
