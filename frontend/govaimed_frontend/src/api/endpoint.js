@@ -2,7 +2,7 @@
 import axios from "axios";
 
 //  BASE URL
-const BASE_URL = "https://govaimed-projet-1.onrender.com/api";
+const BASE_URL = "https://govaimed-projet-3.onrender.com/api";
 //  TOKEN MANAGEMENT 
 const TOKEN_KEY = "token";
 
