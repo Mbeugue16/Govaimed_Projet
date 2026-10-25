@@ -296,14 +296,14 @@ const Register = () => {
               >
             <option value="Patient">Patient</option>
             <option value="Medecin">Médecin</option>
-            <option value="Pharmacien">Pharmacien</option>
+            {/* <option value="Pharmacien">Pharmacien</option> */}
             <option value="Assistant">Assistant / Guichet</option>
             <option value="AideSoignant">Aide-soignant</option>
             <option value="Stagiaire">Stagiaire</option>
             <option value="MediateurNumerique">Médiateur numérique</option>
             <option value="Moderateur">Modérateur</option>
-            <option value="Admin">Administration</option>
-            <option value="SuperAdmin">Super Administrateur</option>
+            {/* <option value="Admin">Administration</option> */}
+            {/* <option value="SuperAdmin">Super Administrateur</option> */}
           </select>
             </div>
 
